@@ -20,27 +20,26 @@ public class HeaderSectionStepDefinition {
 	
 	TestContextSetup testContextSetup;
 	PageObjectManager pageObjectManager;
+	HeaderSection headerSection;
 
 	public HeaderSectionStepDefinition(TestContextSetup testContextSetup) {
 		this.testContextSetup = testContextSetup;
+		headerSection = testContextSetup.pageObjectManager.getHeaderSection();
 	}
 
 	@When("User clicks the sign in")
 	public void user_clicks_the_sign_in() {
-		HeaderSection headerSection = testContextSetup.pageObjectManager.getHeaderSection();
 		headerSection.signInClick();
 	}
 
 	@Then("Login popup should appear")
 	public void login_popup_should_appear() {
-		HeaderSection headerSection = testContextSetup.pageObjectManager.getHeaderSection();
 		assertTrue(headerSection.loginPopupVisible());
 
 	}
 
 	@When("User Login with the valid username {string} and password {string}")
 	public void user_login_with_the_valid_username_and_password(String username, String password) {
-		HeaderSection headerSection =testContextSetup.pageObjectManager.getHeaderSection();
 		headerSection.enterUsername(username);
 		headerSection.enterPassword(password);
 		headerSection.signInSubmit();
@@ -48,7 +47,6 @@ public class HeaderSectionStepDefinition {
 
 	@When("User searches the productName {string}")
 	public void user_searches_the_productName(String productName) {
-		HeaderSection headerSection = testContextSetup.pageObjectManager.getHeaderSection();
 		headerSection.enterSearch(productName);
 		headerSection.clickSearchIcon();
 	}

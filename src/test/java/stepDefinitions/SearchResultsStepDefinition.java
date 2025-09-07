@@ -41,7 +41,6 @@ public class SearchResultsStepDefinition {
 	@And("The result should match with the given productName {string}")
 	public void The_result_should_match_with_the_given_productName(String productName) {
 		assertEquals(productName, searchResultProduct);
-		assertTrue(false);
 
 	}
 
